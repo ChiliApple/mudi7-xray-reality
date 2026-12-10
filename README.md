@@ -81,9 +81,10 @@ sh scripts/setup-dns.sh
 ### Usage
 
 ```sh
-xray-on      # enable the tunnel (stays on until xray-off)
+xray-on      # enable the tunnel (stays on until xray-off; aborts with exit 1 if Xray is not listening)
 xray-off     # disable — traffic goes direct (fail-safe)
 sh scripts/selftest.sh    # verify the full path from the router itself
+sh tests/xray-on.test.sh  # offline test of xray-on (stubs, changes nothing)
 ```
 
 Default after reboot is **off**. To remove everything:
@@ -170,9 +171,10 @@ sh scripts/setup-dns.sh
 ### Nutzung
 
 ```sh
-xray-on      # Tunnel an (bleibt an bis xray-off)
+xray-on      # Tunnel an (bleibt an bis xray-off; bricht mit Exit 1 ab, wenn Xray nicht lauscht)
 xray-off     # aus — Traffic direkt (fail-safe)
 sh scripts/selftest.sh    # kompletten Pfad vom Router selbst testen
+sh tests/xray-on.test.sh  # Offline-Test von xray-on (Stubs, ändert nichts)
 ```
 
 Default nach Reboot ist **aus**. Alles entfernen:
